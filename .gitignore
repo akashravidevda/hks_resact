@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.agent/
+*.log
+playwright-report/
+test-results/
+verify-output/

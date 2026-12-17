@@ -1,0 +1,30 @@
+Options -Indexes
+RewriteEngine On
+
+# 1. Force HTTPS safely behind proxies/CDNs (never redirect POST /contact.php)
+RewriteCond %{REQUEST_METHOD} !=POST
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# 2. Collapse .../index.html -> /
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+
+# 3. Redirect legacy *.html -> clean URL (skip 404.html)
+RewriteCond %{THE_REQUEST} \s/+([^.?\s]+)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+RewriteRule ^([^.]+)\.html$ /$1 [R=301,L]
+
+# 4. Strip trailing slash on non-root, non-directory URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^/(.+)/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# 5. Serve flat prerendered .html internally
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+ErrorDocument 404 /404.html

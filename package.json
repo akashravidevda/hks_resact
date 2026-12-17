@@ -1,0 +1,47 @@
+{
+  "name": "hks-react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "node scripts/serve-dist.mjs",
+    "verify:head": "node scripts/verify/check-head.mjs",
+    "verify:shell": "node scripts/verify/check-shell.mjs",
+    "verify:hydration": "node scripts/verify/check-hydration.mjs",
+    "verify:menu": "node scripts/verify/check-menu.mjs",
+    "verify:text": "node scripts/verify/check-text.mjs",
+    "verify:main-html": "node scripts/verify/check-main-html.mjs",
+    "verify:behavior-home": "node scripts/verify/check-behavior-home.mjs",
+    "verify:behavior-my-story": "node scripts/verify/check-behavior-my-story.mjs",
+    "verify:behavior-mission": "node scripts/verify/check-behavior-mission.mjs",
+    "verify:behavior-socials": "node scripts/verify/check-behavior-socials.mjs",
+    "verify:behavior-articles": "node scripts/verify/check-behavior-articles.mjs",
+    "verify:behavior-podcasts": "node scripts/verify/check-behavior-podcasts.mjs",
+    "verify:behavior-press": "node scripts/verify/check-behavior-press.mjs",
+    "verify:behavior-youtube": "node scripts/verify/check-behavior-youtube.mjs",
+    "verify:behavior-business-development": "node scripts/verify/check-behavior-business-development.mjs",
+    "verify:behavior-personal-development": "node scripts/verify/check-behavior-personal-development.mjs",
+    "verify:behavior-platforms": "node scripts/verify/check-behavior-platforms.mjs",
+    "verify:behavior-privacy-policy": "node scripts/verify/check-behavior-privacy-policy.mjs",
+    "verify:behavior-terms-of-service": "node scripts/verify/check-behavior-terms-of-service.mjs",
+    "verify:behavior-contact": "node scripts/verify/check-behavior-contact.mjs",
+    "verify:visual": "node scripts/verify/check-visual.mjs normal 375 && node scripts/verify/check-visual.mjs normal 768 && node scripts/verify/check-visual.mjs normal 1280 && node scripts/verify/check-visual.mjs no-js 375 && node scripts/verify/check-visual.mjs no-js 768 && node scripts/verify/check-visual.mjs no-js 1280 && node scripts/verify/check-visual.mjs reduced-motion 375 && node scripts/verify/check-visual.mjs reduced-motion 768 && node scripts/verify/check-visual.mjs reduced-motion 1280",
+    "verify:sidebyside": "node scripts/verify/build-sidebyside.mjs",
+    "verify:all": "npm run verify:head && npm run verify:shell && npm run verify:hydration && npm run verify:menu && npm run verify:visual"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-router-dom": "7.14.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.1",
+    "cheerio": "1.2.0",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "vite": "8.0.9"
+  }
+}
